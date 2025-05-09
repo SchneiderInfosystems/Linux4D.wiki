@@ -62,3 +62,6 @@ Music path ......... : /home/my-user/Music
 Pictures path ...... : /home/my-user/Pictures
 Movies path ........ : /home/my-user/Documents
 ```
+
+# Learn the details of the interfaces
+
