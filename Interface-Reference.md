@@ -20,7 +20,9 @@ The following lines shows the relevant part of the interface of TLX4DPath:
 
 ```
 
-These are the functions of the interface class that you need to obtain system paths for the logged-in user. Please note that in cases where your application runs with root rights, no system paths are available.   
+These are the functions of the interface class that you need to obtain system paths for the logged-in user. Please note that in cases where your application runs with root rights, no system paths are available.
+
+**Hint:** The commercial library offers also a solution for situations with root privileges.
 
 # Unit LX4D.SystemInfo
 ## TLX4DSystemInfo Record
