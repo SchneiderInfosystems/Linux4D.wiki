@@ -116,6 +116,7 @@ The property `CPU` returns the type above.
 ### Information about the Installed Language and the Encoding Type
 
 The property `LanguagePretty` returns a human-readable string with information about the language and the language region.
+E.g. _"English (United States)"_ or _"English (United Kingdom)"_ or _"German (Germany)"_ or _"German (Switzerland)"_ or many others.
 
 The property `Language` returns the abbreviation of the installed language.
 
