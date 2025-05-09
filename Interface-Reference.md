@@ -3,7 +3,7 @@
 
 This record is currently required because the RTL functions in TPath does not work properly for non-English Linux Systems:
 
-This is the interface class function which you need to get paths  
+The following lines shows the relevant part of the interface of TLX4DPath: 
 
 ```
   TLX4DPath = record
@@ -24,7 +24,7 @@ These are the functions of the interface class that you need to obtain system pa
 # Unit LX4D.SystemInfo
 ## TLX4DSystemInfo Record
 
-The following lines shows the interface of TLX4DSystemInfo:
+The following lines shows the relevant part of the interface of TLX4DSystemInfo:
 
 ```
   TLX4DSystemInfo = record
