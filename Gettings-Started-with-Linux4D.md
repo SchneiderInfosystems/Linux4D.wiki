@@ -8,7 +8,10 @@ For the compilation for the Target Linux 64 you need delphi in the Enterprise ed
 
 # First steps with the LX4DDemoConsoleApp
 
-The scope of this Open-Source library is most easily seen in the demo Copnsolen application.
+The scope of this Open-Source library is most easily seen in the demo consolen application.
+
+In cases where you do not have a Delphi compiler in the Enterprise Edition and still want to run the sample application on your system, I recommend downloading the compiled console application from here: 
+[LX4DDemoConsoleApp.tar.xz](http://www.schneider-infosys.ch/support/delphi/LX4DDemoConsoleApp.tar.xz)
 
 Here are some sample Outputs on different Linux systems:
 
