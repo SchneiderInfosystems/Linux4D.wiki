@@ -18,7 +18,7 @@ Here are some sample Outputs on different Linux systems:
 LX4DemoConsoleApp ========================================
 TLX4DSystemInfo ------------------------------------------
 Current User ID .... : 1000
-Language ........... : en (US)
+Language ........... : English (United States)
 Encoding ........... : UTF-8
 Current User Name .. : my-user
 Kernel ............. : Linux 6.11.0-25-generic (x86_64), Net: my-user-VirtualBox
@@ -43,7 +43,7 @@ Movies path ........ : /home/my-user/Documents
 LX4DemoConsoleApp ========================================
 TLX4DSystemInfo ------------------------------------------
 Current User ID .... : 1000
-Language ........... : en (US)
+Language ........... : English (United States)
 Encoding ........... : UTF-8
 Current User Name .. : my-user
 Kernel ............. : Linux 4.18.0-553.50.1.el8_10.x86_64 (x86_64), Net: localhost.localdomain
