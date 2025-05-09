@@ -1,7 +1,8 @@
 # Unit LX4D.IOUtils
 ## TLX4DPath Record 
 
-This record is currently required because the RTL functions in TPath does not work properly for non-English Linux Systems:
+This record is currently required because the RTL functions in TPath does not work properly for non-English Linux Systems.
+If you only work with English Linux systems, the TPath methods from System.IOUtils are best suited. 
 
 The following lines shows the relevant part of the interface of TLX4DPath: 
 
