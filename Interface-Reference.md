@@ -20,9 +20,8 @@ The following lines shows the relevant part of the interface of TLX4DPath:
 
 ```
 
-These are the functions of the interface class that you need to obtain system paths for the logged-in user. Please note that in cases where your application runs with root rights, no system paths are available.
+The paths are retrieved from the currently logged in user and are independent of whether the application is running with root proviliegien or in the standard user context.
 
-**Hint:** The commercial library offers also a solution for situations with root privileges.
 
 # Unit LX4D.SystemInfo
 ## TLX4DSystemInfo Record
@@ -44,9 +43,10 @@ The following lines shows the relevant part of the interface of TLX4DSystemInfo:
     class property LanguagePretty: string;
     class property Language: string;
     class property Region: string;
-    class property Encoding: string;
+    class property EncodingStr: string;
+    class property Encoding: TEncoding;
 
-    class function ToJSON: string; 
+    class function ToJSON: TJSONObject; 
   end;
 ```
 
@@ -125,9 +125,10 @@ The property `Language` returns the abbreviation of the installed language.
 
 The property `Region` returns the abbreviation of the installed region.
 
-The property `Encoding` informs about the used encoding of the Linux distribution. For modern Linux installation it is always UTF-8.
+The property `EncodingStr` informs about the used encoding of the Linux distribution. For modern Linux installation it is always UTF-8.
+The property `Encoding` contains the corresponding class of `TEncoding`.
 
 ### Helper function to get this information as a JSON object
 
-The function `ToJSON` returns a string with the relevant information of this record.
+The function `ToJSON` returns a TJSONObject with the relevant information of this record.
 
