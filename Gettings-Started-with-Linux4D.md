@@ -68,29 +68,31 @@ Movies path ........ : /home/my-user/Documents
 
 ## Linux Mint 22
 
-`LX4DemoConsoleApp Version ======================================== Linux4D V0.99.0.19 ===`
-`TLX4DSystemInfo ----------------------------------------------------------------`
-`Application runs without root rights`
-`Current User ID ..... : 1000`
-`Language ............ : German (Switzerland)`
-`Encoding ............ : UTF-8`
-`Current User Name ... : my-user`
-`Kernel .............. : Linux 6.8.0-59-generic (x86_64), Net: my-user-VirtualBox`
-`CPU ................. : 12th Gen Intel(R) Core(TM) i7-12700 (GenuineIntel) (1 Cores, 0,00 MHz), CacheSize: 25600 KB, FPU: True`
-`Distribution ........ : Linux Mint 22.1`
-`Distribution.ID ..... : linuxmint`
-`Distribution.BaseID . : ubuntu debian`
-`Distribution.CodeName : xia`
-`Distribution.Release  : 22,1`
-`Distribution.SrcFile  : /etc/os-release`
-`TLX4DPath ----------------------------------------------------------------------`
-`Desktop path ........ : /home/my-user/Schreibtisch`
-`Downloads path ...... : /home/my-user/Öffentlich`
-`Public path ......... : /home/my-user/Videos`
-`Documents path ...... : /home/my-user/Downloads`
-`Music path .......... : /home/my-user/Musik`
-`Pictures path ....... : /home/my-user/Bilder`
-`Movies path ......... : /home/my-user/Dokumente`
+```
+LX4DemoConsoleApp Version ======================================== Linux4D V0.99.0.19 ===
+TLX4DSystemInfo ----------------------------------------------------------------
+Application runs without root rights
+Current User ID ..... : 1000
+Language ............ : German (Switzerland)
+Encoding ............ : UTF-8
+Current User Name ... : my-user
+Kernel .............. : Linux 6.8.0-59-generic (x86_64), Net: my-user-VirtualBox
+CPU ................. : 12th Gen Intel(R) Core(TM) i7-12700 (GenuineIntel) (1 Cores, 0,00 MHz), CacheSize: 25600 KB, FPU: True
+Distribution ........ : Linux Mint 22.1
+Distribution.ID ..... : linuxmint
+Distribution.BaseID . : ubuntu debian
+Distribution.CodeName : xia
+Distribution.Release  : 22,1
+Distribution.SrcFile  : /etc/os-release
+TLX4DPath ----------------------------------------------------------------------
+Desktop path ........ : /home/my-user/Schreibtisch
+Downloads path ...... : /home/my-user/Öffentlich
+Public path ......... : /home/my-user/Videos
+Documents path ...... : /home/my-user/Downloads
+Music path .......... : /home/my-user/Musik
+Pictures path ....... : /home/my-user/Bilder
+Movies path ......... : /home/my-user/Dokumente
+```
 
 # Learn the details of the interfaces
 
