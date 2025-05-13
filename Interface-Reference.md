@@ -247,7 +247,8 @@ The functionality of the following record is only available in **ExtendedLinux4D
   public
     class function GetLinuxInstallerCommand: string; 
     class function GetInstalledPackages: TStringList; 
-    class procedure InstallPackage(const PackageName: string; OnPackageInstalled: TOnPackageInstalled; OnLog: TLX4DCmdLine.TOnNewLine = nil); 
+    class procedure InstallPackage(const PackageName: string; OnPackageInstalled: TOnPackageInstalled; 
+      OnLog: TLX4DCmdLine.TOnNewLine = nil); 
   end;
 ```
 The class function `GetLinuxInstallerCommand` informs about the package manager application name and depends on the running Linux distribution.
