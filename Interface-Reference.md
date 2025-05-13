@@ -159,7 +159,7 @@ The property `Region` returns the abbreviation of the installed region.
 The property `EncodingStr` informs about the used encoding of the Linux distribution. For modern Linux installation it is always UTF-8.
 The property `Encoding` contains the corresponding class of `TEncoding`.
 
-### Helper function to get this information as a JSON object
+### Helper function to get all system information as a JSON object
 
 The class function `ToJSON` returns a TJSONObject with the relevant information of this record.
 
