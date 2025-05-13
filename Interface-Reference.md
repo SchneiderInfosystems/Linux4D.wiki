@@ -77,6 +77,8 @@ The following lines shows the relevant part of the interface of TLX4DSystemInfo:
     class property EncodingStr: string;
     class property Encoding: TEncoding;
 
+    class property EnvironmentVariables: TStringList;
+
     class function ToJSON: TJSONObject; 
   end;
 ```
@@ -158,6 +160,12 @@ The property `Region` returns the abbreviation of the installed region.
 
 The property `EncodingStr` informs about the used encoding of the Linux distribution. For modern Linux installation it is always UTF-8.
 The property `Encoding` contains the corresponding class of `TEncoding`.
+
+### Environment Variables
+
+The property `EnvironmentVariables` returns the actualized list of all environment variables with their values in a key-value pair string list.
+
+**Hint:** The value of a single environment variable can be retrieven with the function `GetEnvironmentVariable` from System.SysUtils.
 
 ### Helper function to get all system information as a JSON object
 
