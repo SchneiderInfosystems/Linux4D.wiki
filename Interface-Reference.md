@@ -6,54 +6,6 @@ There is one compiler conditionals that shall be added into the project settings
 
 * **$(FrameworkType)**: Because Delphi has no predefined compiler conditionals to distinguish between the Firemonkey and the VCL framework add the symbol $(FrameworkType) into the conditional defines list of the project settings. This enables the differentiation of the framework within the Linx4D/ExtendedLinux4D library.
 
-# Unit LX4D.IOUtils
-## TLX4DPath Record 
-
-This record is currently required because the RTL functions in TPath does not work properly for non-English Linux Systems.
-If you only work with English Linux systems, the TPath methods from System.IOUtils are best suited. 
-
-The following lines shows the relevant part of the interface of TLX4DPath: 
-
-```
-  TLX4DPath = record
-  public
-    class function GetDesktopPath: string; 
-    class function GetDownloadsPath: string; 
-    class function GetPublicPath: string; 
-    class function GetDocumentsPath: string; 
-    class function GetMusicPath: string; 
-    class function GetPicturesPath: string; 
-    class function GetMoviesPath: string; 
-  end;
-
-```
-
-The paths are retrieved from the currently logged in user and are independent of whether the application is running with root privileges or in the standard user context. The class function names and their meaning are identical to the versions in System.IOUtils. 
-
-## TLX4DFile Record
-
-This class contains extensions of IOUtils.TFile that are required for handling files in Linux and assigning authorizations.
-
-```
-  TLX4DFile = record
-    class function MakeFileExecutable(const FilePath: string): boolean; 
-    class function SetOwnerShip(const FilePath: string): boolean; 
-
-    class function GetGIOInfo(const FilePath: string): TStringList;
-    class function MarkFileTrusted(const FilePath: string): boolean; 
-  end;
-```
-The `MakeFileExecutable` class function allows you to grant execution rights to a file.  
-
-The `SetOwnerShip` class function changes the owner of the file to the currently logged in user. 
-
-In Linux, GIO (Gnome Input/Output) is a library that provides a virtual file system (VFS) API. It allows applications to access local and remote files using a single, consistent interface, essentially making it easier for developers to interact with different file systems.
-The following two functions are only available in **ExtendedLinux4D**.
-
-The `GetGIOInfo` class function allows to retrieve information about a file or location, including attributes like metadata and content type. 
-
-The `MarkFileTrusted` class function allows you to set up the metadata for blocked files (e.g. files downloaded from the Internet) in order to use them subsequently.  
-
 # Unit LX4D.SystemInfo
 ## TLX4DSystemInfo Record
 
@@ -170,6 +122,62 @@ The property `EnvironmentVariables` returns the actualized list of all environme
 ### Helper function to get all system information as a JSON object
 
 The class function `ToJSON` returns a TJSONObject with the relevant information of this record.
+
+# Unit LX4D.IOUtils
+## TLX4DPath Record 
+
+This record is currently required because the RTL functions in TPath does not work properly for non-English Linux Systems.
+If you only work with English Linux systems, the TPath methods from System.IOUtils are best suited. 
+
+The following lines shows the relevant part of the interface of TLX4DPath: 
+
+```
+  TLX4DPath = record
+  public
+    class function GetDesktopPath: string; 
+    class function GetDownloadsPath: string; 
+    class function GetPublicPath: string; 
+    class function GetDocumentsPath: string; 
+    class function GetMusicPath: string; 
+    class function GetPicturesPath: string; 
+    class function GetMoviesPath: string; 
+  end;
+
+```
+
+The paths are retrieved from the currently logged in user and are independent of whether the application is running with root privileges or in the standard user context. The class function names and their meaning are identical to the versions in System.IOUtils. 
+
+## TLX4DFile Record
+
+This class contains extensions of IOUtils.TFile that are required for handling files in Linux and assigning authorizations.
+
+```
+  TLX4DFile = record
+   type
+    TPermission = (Read, Write, Execute);
+    TPermissions = set of TPermission;
+
+    class function SetFilePermissions(const FilePath: string; User, Group, Other: TPermissions): boolean;
+    class function MakeFileExecutable(const FilePath: string): boolean; 
+    class function SetOwnerShip(const FilePath: string): boolean; 
+
+    class function GetGIOInfo(const FilePath: string): TStringList;
+    class function MarkFileTrusted(const FilePath: string): boolean; 
+  end;
+```
+
+The `SetFilePermissions` class function allows you to set permissions for a file on a Linux system for user, group, and others.
+
+The `MakeFileExecutable` class function allows you to grant execution rights to a file.  
+
+The `SetOwnerShip` class function changes the owner of the file to the currently logged in user. 
+
+In Linux, GIO (Gnome Input/Output) is a library that provides a virtual file system (VFS) API. It allows applications to access local and remote files using a single, consistent interface, essentially making it easier for developers to interact with different file systems.
+The following two functions are only available in **ExtendedLinux4D**.
+
+The `GetGIOInfo` class function allows to retrieve information about a file or location, including attributes like metadata and content type. 
+
+The `MarkFileTrusted` class function allows you to set up the metadata for blocked files (e.g. files downloaded from the Internet) in order to use them subsequently.  
 
 # Unit LX4D.NetInfo
 ## TLX4DNetInfo Record
