@@ -48,7 +48,7 @@ The `MakeFileExecutable` class function allows you to grant execution rights to 
 The `SetOwnerShip` class function changes the owner of the file to the currently logged in user. 
 
 In Linux, GIO (Gnome Input/Output) is a library that provides a virtual file system (VFS) API. It allows applications to access local and remote files using a single, consistent interface, essentially making it easier for developers to interact with different file systems.
-The following two functions are only available in ExtendedLinux4D.
+The following two functions are only available in **ExtendedLinux4D**.
 
 The `GetGIOInfo` class function allows to retrieve information about a file or location, including attributes like metadata and content type. 
 
@@ -166,7 +166,7 @@ The class function `ToJSON` returns a TJSONObject with the relevant information 
 # Unit LX4D.NetInfo
 ## TLX4DNetInfo Record
 
-The functionality of this class is only available in ExtendedLinux4D.
+The functionality of this class is only available in **ExtendedLinux4D**.
 
 The `GetIPv4Addr` class function allows to retrieve the list of IP adresses in version 4 of all network adapters.
 
@@ -175,7 +175,7 @@ The `GetIPv6Addr` class function allows to retrieve the list of IP adresses in v
 # Unit LX4D.CmdLine
 ## TLX4DCmdLine Record
 
-The functionality of the following record is only available in ExtendedLinux4D.
+The functionality of the following record is only available in **ExtendedLinux4D**.
 
 ```
   TLX4DCmdLine = record
@@ -222,7 +222,7 @@ The class functions/methods `ExecuteBashFileSynch/Asynch` executes a bash script
 ## TLX4DPackageManager Record
 
 
-The functionality of the following record is only available in ExtendedLinux4D.
+The functionality of the following record is only available in **ExtendedLinux4D**.
 
 ```
   TLX4DPackageManager = record
