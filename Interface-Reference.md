@@ -1,3 +1,11 @@
+# Project settings for Linux4D
+ 
+## Compiler Conditionals
+
+There is one compiler conditionals that shall be added into the project settings in the section _Building/Delphi Compiler_ in the row _Conditional Defines_:
+
+* **$(FrameworkType)**: Because Delphi has no predefined compiler conditionals to distinguish between the Firemonkey and the VCL framework add the symbol $(FrameworkType) into the conditional defines list of the project settings. This enables the differentiation of the framework within the Linx4D/ExtendedLinux4D library.
+
 # Unit LX4D.IOUtils
 ## TLX4DPath Record 
 
@@ -20,8 +28,31 @@ The following lines shows the relevant part of the interface of TLX4DPath:
 
 ```
 
-The paths are retrieved from the currently logged in user and are independent of whether the application is running with root proviliegien or in the standard user context.
+The paths are retrieved from the currently logged in user and are independent of whether the application is running with root privileges or in the standard user context. The class function names and their meaning are identical to the versions in System.IOUtils. 
 
+## TLX4DFile Record
+
+This class contains extensions of IOUtils.TFile that are required for handling files in Linux and assigning authorizations.
+
+```
+  TLX4DFile = record
+    class function MakeFileExecutable(const FilePath: string): boolean; 
+    class function SetOwnerShip(const FilePath: string): boolean; 
+
+    class function GetGIOInfo(const FilePath: string): TStringList;
+    class function MarkFileTrusted(const FilePath: string): boolean; 
+  end;
+```
+The `MakeFileExecutable` class function allows you to grant execution rights to a file.  
+
+The `SetOwnerShip` class function changes the owner of the file to the currently logged in user. 
+
+In Linux, GIO (Gnome Input/Output) is a library that provides a virtual file system (VFS) API. It allows applications to access local and remote files using a single, consistent interface, essentially making it easier for developers to interact with different file systems.
+The following two functions are only available in ExtendedLinux4D.
+
+The `GetGIOInfo` class function allows to retrieve information about a file or location, including attributes like metadata and content type. 
+
+The `MarkFileTrusted` class function allows you to set up the metadata for blocked files (e.g. files downloaded from the Internet) in order to use them subsequently.  
 
 # Unit LX4D.SystemInfo
 ## TLX4DSystemInfo Record
@@ -54,11 +85,11 @@ The following lines shows the relevant part of the interface of TLX4DSystemInfo:
 
 The record provides information about the logged-in user.
 
-The property ```RunWithRootRights``` flag is true if the application was started with root rights, e.g. if sudo is placed in front of the application within the bash command.
+The property `RunWithRootRights` flag is true if the application was started with root rights, e.g. if sudo is placed in front of the application within the bash command.
 
-The property ```UserID``` contains the UID of the current logged-in user. In case of running with root rights this value is 0.
+The property `UserID` contains the UID of the current logged-in user. In case of running with root rights this value is 0.
 
-The property ```UserName``` contains the name of current user. In case of running with root rights the user name of logged-in user will returned even UID is 0.
+The property `UserName` contains the name of current user. In case of running with root rights the user name of logged-in user will returned even UID is 0.
 
 ### Information about the linux distribution
 
@@ -130,5 +161,85 @@ The property `Encoding` contains the corresponding class of `TEncoding`.
 
 ### Helper function to get this information as a JSON object
 
-The function `ToJSON` returns a TJSONObject with the relevant information of this record.
+The class function `ToJSON` returns a TJSONObject with the relevant information of this record.
 
+# Unit LX4D.NetInfo
+## TLX4DNetInfo Record
+
+The functionality of this class is only available in ExtendedLinux4D.
+
+The `GetIPv4Addr` class function allows to retrieve the list of IP adresses in version 4 of all network adapters.
+
+The `GetIPv6Addr` class function allows to retrieve the list of IP adresses in version 6 of all network adapters.
+
+# Unit LX4D.CmdLine
+## TLX4DCmdLine Record
+
+The functionality of the following record is only available in ExtendedLinux4D.
+
+```
+  TLX4DCmdLine = record
+  public type
+    TCmdOption = (RunWithRootPrivileges, CatchStdError, TrimLine);
+    TCmdOptions = set of TCmdOption;
+    TOnNewLine = reference to procedure(InNotOut: boolean; const Line: string);
+    TOnCommandTerminated = reference to procedure(Success: boolean; const Error: string);
+  public
+    class function AppIsTerminated: boolean; 
+
+    class function ExecuteCommandLineSynch(const Command: string;
+      Options: TCmdOptions = []): TStringList; overload; 
+    class function ExecuteCommandLineSynch(const Command: string; OnNewLine: TOnNewLine;
+      Options: TCmdOptions = []): boolean; overload; 
+
+    class procedure ExecuteCommandLineAsynch(const Command: string; OnNewLine: TOnNewLine;
+      OnCommandTerminated: TOnCommandTerminated; Options: TCmdOptions = []); 
+
+    class function ExecuteBashFileSynch(const BashFile: string;
+      Options: TCmdOptions = []): TStringList; overload;
+    class function ExecuteBashFileSynch(const BashFile: string; OnNewLine: TOnNewLine;
+      Options: TCmdOptions = []): boolean; overload; 
+
+    class procedure ExecuteBashFileAsynch(const BashFile: string; OnNewLine: TOnNewLine;
+      OnCommandTerminated: TOnCommandTerminated; Options: TCmdOptions = []); 
+  end;
+```
+
+The class function `AppIsTerminated` returns for an FMX Linux GUI App the value true if the application is already terminated. This can be used to ensure that background threads will terminate fastly when the application was closed. For console applications this method returns always false.
+
+The class function `ExecuteCommandLineSynch(const Command: string; Options: TCmdOptions = []): TStringList;` allows a command to be executed blocking and returns the standard output as a string list. The following options are taken into account:
+* RunWithRootPrivileges: The command requires root provileges. The operating system decides whether the user must enter their password. This is always the case for the first call.
+* CatchStdError: This flag controls whether error messages on the standard error output should also be added to the result or not.
+* TrimLine: This function enables the elimination of fill characters before and after text in a line. This can be used to simplify a parser that analyzes the output.
+
+The overloaded class function `ExecuteCommandLineSynch(const Command: string; OnNewLine: TOnNewLine; Options: TCmdOptions = []): boolean;` offers an alternative interface. Instead of a string list, this function returns true if the command could be executed without errors. When a new line is received from the standard output, the call back function `OnNewLine` is called, with which the return of the command can be continuously analyzed.
+
+The class method `ExecuteCommandLineAsynch(const Command: string; OnNewLine: TOnNewLine; OnCommandTerminated: TOnCommandTerminated; Options: TCmdOptions = []);` allows to start a command in a background thread. When receiving a line from the standard output, the call back function `OnNewLine` is called. At the end of the command execution the call back method `OnCommandTerminated` is called and informs with a flag if the command was successfully processed. In failure case the failure message will be returned a second parameter of `TOnCommandTerminated`.
+
+The class functions/methods `ExecuteBashFileSynch/Asynch` executes a bash script file. In a first step the method checks if this file exists. Otherwise a `ELX4DCmdLine` exception wqill be throwed.
+
+# Unit LX4D.PackageManager
+## TLX4DPackageManager Record
+
+
+The functionality of the following record is only available in ExtendedLinux4D.
+
+```
+  TLX4DPackageManager = record
+  public type
+    TOnPackageInstalled = reference to procedure(const PackageName: string; Success: boolean; const Error: string);
+  public
+    class function GetLinuxInstallerCommand: string; 
+    class function GetInstalledPackages: TStringList; 
+    class procedure InstallPackage(const PackageName: string; OnPackageInstalled: TOnPackageInstalled; OnLog: TLX4DCmdLine.TOnNewLine = nil); 
+  end;
+```
+The class function `GetLinuxInstallerCommand` informs about the package manager application name and depends on the running Linux distribution.
+
+The class function `GetInstalledPackages` returns the list of the installed packages on running Linux system.
+
+The class function `InstallPackage` enables the asynchronous installation of a new package. When the installation is complete or an error occurs, the callback procedure `OnPackageInstalled` is called with the package name, a flag if the installation was successful and an error message if not.
+
+
+
+   
