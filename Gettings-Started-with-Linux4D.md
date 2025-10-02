@@ -97,3 +97,5 @@ Movies path ......... : /home/my-user/Dokumente
 # Learn the details of the interfaces
 
 [For the next steps read the interface specification. ](https://github.com/SchneiderInfosystems/Linux4D/wiki/Interface-Reference#unit-lx4dioutils)
+
+![Logo Linux4D](http://www.schneider-infosys.ch/img/linux4d.png)
