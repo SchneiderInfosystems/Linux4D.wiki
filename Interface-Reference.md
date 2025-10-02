@@ -45,6 +45,34 @@ The property `UserID` contains the UID of the current logged-in user. In case of
 
 The property `UserName` contains the name of current user. In case of running with root rights the user name of logged-in user will returned even UID is 0.
 
+The following lines shows the the record for getting the details of installed users in the system:
+
+```
+    TUser = record
+      UserName: string;
+      UserID: cardinal;
+      GroupID: cardinal;
+      RealName: string;
+      HomeDirectory: string;
+      ShellProgram: string;
+      function IsInteractiveUser: boolean;
+      function IsCurrentUser: boolean;
+      function ToJSON: TJSONObject;
+    end;
+    TUsers = TList<TUser>;
+    TUserIDs = TList<cardinal>;
+```
+Not all users are real _interactive_ users. The function _IsInteractiveUser_ informs if this user has an own home directory.
+The function _IsCurrentUser_ informs if this is the current logged in user.
+
+The property `UserNames` contains a string list of all installed users. You do not need to free this TStingList. Is is done by the TLX4DSystemInfo.
+
+The property `UserIDs` contains a list UIDs of all installed users. You do not need to free this TUserIDs. Is is done by the TLX4DSystemInfo.
+
+The property `UserNamesWithUserID` contains a string list as key-value pairs (UserName=UserID) of all installed users. You do not need to free this TStingList. Is is done by the TLX4DSystemInfo.
+
+The function `GetUser(UserID: cardinal; var User: TUser): boolean` returns the details for a given UserID and returns true, if the UserID is valid.
+
 ### Information about the linux distribution
 
 The following types have been defined to structure this information.
@@ -191,7 +219,7 @@ The `GetIPv6Addr` class function allows to retrieve the list of IP adresses in v
 # Unit LX4D.CmdLine
 ## TLX4DCmdLine Record
 
-The functionality of the following record is only available in **ExtendedLinux4D**.
+Most of the functions in the following record is only available in **ExtendedLinux4D**.
 
 ```
   TLX4DCmdLine = record
@@ -202,6 +230,8 @@ The functionality of the following record is only available in **ExtendedLinux4D
     TOnCommandTerminated = reference to procedure(Success: boolean; const Error: string);
   public
     class function AppIsTerminated: boolean; 
+
+    class function StartCommand(const Command: string; RunWithRootPrivileges: boolean = false): boolean;
 
     class function ExecuteCommandLineSynch(const Command: string;
       Options: TCmdOptions = []): TStringList; overload; 
@@ -221,16 +251,18 @@ The functionality of the following record is only available in **ExtendedLinux4D
   end;
 ```
 
-The class function `AppIsTerminated` returns for an FMX Linux GUI App the value true if the application is already terminated. This can be used to ensure that background threads will terminate fastly when the application was closed. For console applications this method returns always false.
+The function `AppIsTerminated` returns for an FMX Linux GUI App the value true if the application is already terminated. This can be used to ensure that background threads will terminate fastly when the application was closed. For console applications this method returns always false.
 
-The class function `ExecuteCommandLineSynch(const Command: string; Options: TCmdOptions = []): TStringList;` allows a command to be executed blocking and returns the standard output as a string list. The following options are taken into account:
+The methode `StartCommand` allows to start a shell command or to launch a application. There is an option to run the command with  root provileges. 
+
+The methode `ExecuteCommandLineSynch(const Command: string; Options: TCmdOptions = []): TStringList;` allows a command to be executed blocking and returns the standard output as a string list. The following options are taken into account:
 * RunWithRootPrivileges: The command requires root provileges. The operating system decides whether the user must enter their password. This is always the case for the first call.
 * CatchStdError: This flag controls whether error messages on the standard error output should also be added to the result or not.
 * TrimLine: This function enables the elimination of fill characters before and after text in a line. This can be used to simplify a parser that analyzes the output.
 
-The overloaded class function `ExecuteCommandLineSynch(const Command: string; OnNewLine: TOnNewLine; Options: TCmdOptions = []): boolean;` offers an alternative interface. Instead of a string list, this function returns true if the command could be executed without errors. When a new line is received from the standard output, the call back function `OnNewLine` is called, with which the return of the command can be continuously analyzed.
+The overloaded methode `ExecuteCommandLineSynch(const Command: string; OnNewLine: TOnNewLine; Options: TCmdOptions = []): boolean;` offers an alternative interface. Instead of a string list, this function returns true if the command could be executed without errors. When a new line is received from the standard output, the call back function `OnNewLine` is called, with which the return of the command can be continuously analyzed.
 
-The class method `ExecuteCommandLineAsynch(const Command: string; OnNewLine: TOnNewLine; OnCommandTerminated: TOnCommandTerminated; Options: TCmdOptions = []);` allows to start a command in a background thread. When receiving a line from the standard output, the call back function `OnNewLine` is called. At the end of the command execution the call back method `OnCommandTerminated` is called and informs with a flag if the command was successfully processed. In failure case the failure message will be returned a second parameter of `TOnCommandTerminated`.
+The methode `ExecuteCommandLineAsynch(const Command: string; OnNewLine: TOnNewLine; OnCommandTerminated: TOnCommandTerminated; Options: TCmdOptions = []);` allows to start a command in a background thread. When receiving a line from the standard output, the call back function `OnNewLine` is called. At the end of the command execution the call back method `OnCommandTerminated` is called and informs with a flag if the command was successfully processed. In failure case the failure message will be returned a second parameter of `TOnCommandTerminated`.
 
 The class functions/methods `ExecuteBashFileSynch/Asynch` executes a bash script file. In a first step the method checks if this file exists. Otherwise a `ELX4DCmdLine` exception wqill be throwed.
 
@@ -249,14 +281,20 @@ The functionality of the following record is only available in **ExtendedLinux4D
     class function GetInstalledPackages: TStringList; 
     class procedure InstallPackage(const PackageName: string; OnPackageInstalled: TOnPackageInstalled; 
       OnLog: TLX4DCmdLine.TOnNewLine = nil); 
+    class procedure UpdatePackageInstaller(OnPackageInstallerUpdated: TOnPackageInstalled;
+      SingleStep: boolean = true; OnLog: TLX4DCmdLine.TOnNewLine = nil);
+    class procedure UpdatePackageInstallerAndInstallPackagesInSingleStep(const PackageNames: TStringList;
+      OnPackageInstallerUpdatedAndAllPackageInstalled: TOnPackageInstalled; OnLog: TLX4DCmdLine.TOnNewLine = nil);
   end;
 ```
-The class function `GetLinuxInstallerCommand` informs about the package manager application name and depends on the running Linux distribution.
+The function `GetLinuxInstallerCommand` informs about the package manager application name and depends on the running Linux distribution.
 
-The class function `GetInstalledPackages` returns the list of the installed packages on running Linux system.
+The function `GetInstalledPackages` returns the list of the installed packages on running Linux system.
 
-The class function `InstallPackage` enables the asynchronous installation of a new package. When the installation is complete or an error occurs, the callback procedure `OnPackageInstalled` is called with the package name, a flag if the installation was successful and an error message if not.
+The function `InstallPackage` enables the asynchronous installation of a new package. When the installation is complete or an error occurs, the callback procedure `OnPackageInstalled` is called with the package name, a flag if the installation was successful and an error message if not. The caller must ensure that the ordered packages are not installed yet.
 
+The function `UpdatePackageInstaller` updates the package installer and all installed packages either in one or 3 steps.
 
+The function `UpdatePackageInstallerAndInstallPackagesInSingleStep` combines the updates of package installer together with the installation of a list of packages. The caller must ensure that the ordered packages are not installed yet.
 
    
