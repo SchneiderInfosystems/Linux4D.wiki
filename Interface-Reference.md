@@ -84,7 +84,7 @@ the function `GetUserList(OnlyInteractiveUsers: boolean = false): TUsers;` retur
 The following types have been defined to structure this information.
 
 ```
-  TDistributionKind = (Unknown, Ubuntu, Debian, RedHat, Fedora);
+  TDistributionKind = (Unknown, Ubuntu, Mint, Debian, RedHat, Fedora);
   TDistribution = record
     Kind: TDistributionKind;
     ID: string;
@@ -97,7 +97,7 @@ The following types have been defined to structure this information.
   end;
 ```
 
-The property `Distribution` returns the type above.
+The property `Distribution` returns the type above. The `TDistributionKind` will be extended in the future to cover all relevant linux distributions.
 
 The property `DistributionKindStr` returns a string for the type `TDistributionKind`.
 
