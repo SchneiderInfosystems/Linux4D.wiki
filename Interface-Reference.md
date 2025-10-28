@@ -16,6 +16,10 @@ The following lines shows the relevant part of the interface of TLX4DSystemInfo:
     class property RunWithRootRights: boolean;
     class property UserID: cardinal;
     class property UserName: string;
+    class property UserIDs: TUserIDs read GetUserIDs;
+    class property UserNamesWithUserID: TStringList read GetUserNamesWithUID;
+    class function GetUser(UserID: cardinal; var User: TUser): boolean; static;
+    class function GetUserList(OnlyInteractiveUsers: boolean = false): TUsers; static;
 
     class property Distribution: TDistribution;
     class property DistrubutionKindStr: string;
@@ -72,6 +76,8 @@ The property `UserIDs` contains a list UIDs of all installed users. You do not n
 The property `UserNamesWithUserID` contains a string list as key-value pairs (UserName=UserID) of all installed users. You do not need to free this TStingList. Is is done by the TLX4DSystemInfo.
 
 The function `GetUser(UserID: cardinal; var User: TUser): boolean` returns the details for a given UserID and returns true, if the UserID is valid.
+
+the function `GetUserList(OnlyInteractiveUsers: boolean = false): TUsers;` returns the list of all registered users on the system. The flag `OnlyInteractiveUsers` allows to filter out users without a home folder.  
 
 ### Information about the linux distribution
 
