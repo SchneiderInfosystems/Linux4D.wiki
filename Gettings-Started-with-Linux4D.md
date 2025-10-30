@@ -4,7 +4,7 @@ The sample project is developed and prepared for Delphi 12.3 Athens.
 
 FMXLinux is not required for this library but of course the library can be used in conjunction with FMXLinux but also with simple Linux console applications.
 
-For the compilation for the Target Linux 64 you need delphi in the Enterprise edition or higer.
+For the compilation for the Target Linux 64 you need delphi in the Enterprise edition or higher.
 
 # First steps with the LX4DDemoConsoleApp
 
